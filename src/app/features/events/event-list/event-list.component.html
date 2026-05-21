@@ -1,0 +1,68 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+  <h2 class="fw-bold text-ep-primary mb-0">Tüm Etkinlikler</h2>
+  
+  <div class="w-100" style="max-width: 400px;">
+    <div class="input-group shadow-sm rounded-pill overflow-hidden">
+      <span class="input-group-text bg-white border-0 ps-4"><b class="text-muted">Ara</b></span>
+      <input type="text" class="form-control border-0" placeholder="Etkinlik ara..." [formControl]="searchControl">
+    </div>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="text-center py-5">
+    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+      <span class="visually-hidden">Yükleniyor...</span>
+    </div>
+  </div>
+} @else if (paginatedData(); as data) {
+  @if (data.content.length === 0) {
+    <div class="alert alert-info text-center py-5 rounded-4 border-0 shadow-sm">
+      <h4 class="mb-2">Henüz yayınlanmış bir etkinlik bulunmuyor.</h4>
+      <p class="text-muted mb-0">Lütfen daha sonra tekrar kontrol ediniz.</p>
+    </div>
+  } @else {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      @for (event of data.content; track event.id) {
+        <div class="col">
+          <div class="card h-100 shadow-sm border-0 rounded-4 transition-hover">
+            <div class="card-body p-4">
+              <span class="badge bg-primary bg-opacity-10 text-primary mb-3 px-3 py-2 rounded-pill">{{ event.category }}</span>
+              <h5 class="card-title fw-bold text-truncate">{{ event.title }}</h5>
+              <p class="card-text text-muted small mb-4" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                {{ event.description }}
+              </p>
+              
+              <ul class="list-unstyled small mb-0">
+                <li class="mb-2 text-muted"><strong class="text-dark">Tarih:</strong> {{ event.date | date:'dd.MM.yyyy' }}</li>
+                <li class="mb-2 text-muted"><strong class="text-dark">Saat:</strong> {{ displayTime(event.time) }}</li>
+                <li class="text-muted text-truncate"><strong class="text-dark">Konum:</strong> {{ event.location }}</li>
+              </ul>
+            </div>
+            <div class="card-footer bg-white border-top-0 p-4 pt-0">
+              <a [routerLink]="['/events/detail', event.id]" class="btn btn-ep-outline w-100 rounded-pill fw-semibold">Detayı Gör</a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (data.totalPages > 1) {
+      <nav class="mt-5" aria-label="Sayfalama">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" [class.disabled]="data.number === 0">
+            <button class="page-link rounded-start-pill" (click)="changePage(data.number - 1)">Önceki</button>
+          </li>
+          @for (page of getPagesArray(data.totalPages); track page) {
+            <li class="page-item" [class.active]="data.number === page">
+              <button class="page-link" (click)="changePage(page)">{{ page + 1 }}</button>
+            </li>
+          }
+          <li class="page-item" [class.disabled]="data.number === data.totalPages - 1">
+            <button class="page-link rounded-end-pill" (click)="changePage(data.number + 1)">Sonraki</button>
+          </li>
+        </ul>
+      </nav>
+    }
+  }
+}

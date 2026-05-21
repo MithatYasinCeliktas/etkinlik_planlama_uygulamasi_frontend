@@ -1,0 +1,115 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+  --ep-indigo: #4f46e5;
+  --ep-indigo-dark: #4338ca;
+  --ep-emerald: #059669;
+  --ep-emerald-dark: #047857;
+  --ep-amber: #d97706;
+  --ep-rose: #e11d48;
+  --ep-sky: #0284c7;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Belirgin aksiyon butonları */
+.btn-ep-primary {
+  background: linear-gradient(135deg, var(--ep-indigo) 0%, #6366f1 100%);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+}
+
+.btn-ep-primary:hover {
+  background: linear-gradient(135deg, var(--ep-indigo-dark) 0%, var(--ep-indigo) 100%);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.5);
+}
+
+.btn-ep-create {
+  background: linear-gradient(135deg, var(--ep-emerald) 0%, #10b981 100%);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4);
+}
+
+.btn-ep-create:hover {
+  background: linear-gradient(135deg, var(--ep-emerald-dark) 0%, var(--ep-emerald) 100%);
+  color: #fff;
+}
+
+.btn-ep-outline {
+  border: 2px solid var(--ep-indigo);
+  color: var(--ep-indigo);
+  font-weight: 600;
+  background: #fff;
+}
+
+.btn-ep-outline:hover {
+  background: var(--ep-indigo);
+  color: #fff;
+  border-color: var(--ep-indigo);
+}
+
+.btn-ep-warning {
+  background: #f59e0b;
+  border: none;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.btn-ep-warning:hover {
+  background: #d97706;
+  color: #1e293b;
+}
+
+.btn-ep-danger {
+  background: var(--ep-rose);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-ep-danger:hover {
+  background: #be123c;
+  color: #fff;
+}
+
+.btn-ep-info {
+  background: var(--ep-sky);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-ep-info:hover {
+  background: #0369a1;
+  color: #fff;
+}
+
+.text-ep-primary {
+  color: var(--ep-indigo) !important;
+}
+
+.transition-hover:hover {
+  transform: translateY(-4px);
+  transition: transform 0.2s ease;
+}

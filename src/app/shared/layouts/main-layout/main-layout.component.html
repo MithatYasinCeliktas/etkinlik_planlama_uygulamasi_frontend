@@ -1,0 +1,73 @@
+<nav class="navbar navbar-expand-lg app-navbar shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-white" routerLink="/events">Etkinlik Planlama</a>
+
+    <button
+      class="navbar-toggler border-0"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Menü"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <div class="navbar-nav-block w-100">
+        @if (isAuthenticated()) {
+          <p class="nav-welcome mb-2 mb-lg-3">
+            Hoş geldin, <strong>{{ currentUser()?.fullName }}</strong>
+          </p>
+        }
+
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center w-100 gap-lg-3">
+          <ul class="navbar-nav nav-links-main">
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/events" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                Tüm Etkinlikler
+              </a>
+            </li>
+            @if (isAuthenticated()) {
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/events/create" routerLinkActive="active">Etkinlik Oluştur</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/events/my-events" routerLinkActive="active">Benim Etkinliklerim</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/events/joined" routerLinkActive="active">Katıldığım Etkinlikler</a>
+              </li>
+            }
+          </ul>
+
+          <ul class="navbar-nav nav-actions ms-lg-auto">
+            @if (isAuthenticated()) {
+              <li class="nav-item">
+                <button type="button" class="btn btn-nav-logout" (click)="logout()">Çıkış Yap</button>
+              </li>
+            } @else {
+              <li class="nav-item">
+                <a class="btn btn-nav-outline" routerLink="/login">Giriş Yap</a>
+              </li>
+              <li class="nav-item">
+                <a class="btn btn-nav-solid" routerLink="/register">Kayıt Ol</a>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5 flex-grow-1">
+  <router-outlet />
+</main>
+
+<footer class="app-footer py-4 mt-auto">
+  <div class="container text-center">
+    <p class="mb-0">&copy; 2026 Etkinlik Planlama. Tüm hakları saklıdır.</p>
+  </div>
+</footer>

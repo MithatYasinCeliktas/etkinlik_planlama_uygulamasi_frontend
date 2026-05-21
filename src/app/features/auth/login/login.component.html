@@ -1,0 +1,61 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-brand-icon" aria-hidden="true">
+        <i class="bi bi-calendar-event"></i>
+      </div>
+      <h1 class="auth-title">Giriş Yap</h1>
+      <p class="auth-subtitle">Etkinliklere katılmak ve yönetmek için hesabınıza giriş yapın</p>
+    </div>
+
+    @if (error()) {
+      <div class="auth-alert" role="alert">{{ error() }}</div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="auth-field">
+        <label class="auth-label" for="email">E-posta</label>
+        <input
+          type="email"
+          id="email"
+          class="auth-input"
+          formControlName="email"
+          placeholder="ornek@email.com"
+          autocomplete="email"
+          [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+        />
+        @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+          <div class="auth-feedback">Geçerli bir e-posta adresi giriniz.</div>
+        }
+      </div>
+
+      <div class="auth-field">
+        <label class="auth-label" for="password">Şifre</label>
+        <input
+          type="password"
+          id="password"
+          class="auth-input"
+          formControlName="password"
+          placeholder="••••••••"
+          autocomplete="current-password"
+          [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+        />
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <div class="auth-feedback">Şifre en az 6 karakter olmalıdır.</div>
+        }
+      </div>
+
+      <button type="submit" class="auth-submit" [disabled]="isLoading()">
+        @if (isLoading()) {
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+        }
+        Giriş Yap
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Hesabınız yok mu?
+      <a routerLink="/register">Kayıt olun</a>
+    </p>
+  </div>
+</div>

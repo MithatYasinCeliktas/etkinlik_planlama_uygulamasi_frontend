@@ -1,0 +1,67 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+  <div>
+    <h2 class="fw-bold text-ep-primary mb-1">Katıldığım Etkinlikler</h2>
+    <p class="text-muted mb-0">Kayıt olduğunuz etkinlikleri görüntüleyin veya kaydınızı iptal edin.</p>
+  </div>
+  <a routerLink="/events" class="btn btn-ep-outline rounded-pill px-4">Tüm Etkinliklere Git</a>
+</div>
+
+@if (actionError()) {
+  <div class="alert alert-danger rounded-3 mb-3" role="alert">{{ actionError() }}</div>
+}
+
+@if (loading()) {
+  <div class="text-center py-5">
+    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+  </div>
+} @else if (events().length === 0) {
+  <div class="card border-0 shadow-sm rounded-4 text-center py-5">
+    <div class="card-body">
+      <i class="bi bi-calendar-check display-4 text-ep-primary mb-3"></i>
+      <h4 class="fw-bold">Henüz bir etkinliğe kayıt olmadınız</h4>
+      <p class="text-muted mb-4">Yayındaki etkinliklere göz atıp katılabilirsiniz.</p>
+      <a routerLink="/events" class="btn btn-ep-primary rounded-pill px-4">Etkinlikleri Keşfet</a>
+    </div>
+  </div>
+} @else {
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @for (event of events(); track event.id) {
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm rounded-4">
+          <div class="card-body p-4">
+            <span class="badge rounded-pill mb-2" style="background: #059669">Kayıtlı</span>
+            <h5 class="card-title fw-bold">{{ event.title }}</h5>
+            <p class="text-muted small mb-3">{{ event.category }} · {{ event.location }}</p>
+            <ul class="list-unstyled small text-muted mb-0">
+              <li class="mb-1">
+                <i class="bi bi-calendar3 me-2"></i>{{ event.date | date: 'dd.MM.yyyy' }}
+              </li>
+              <li class="mb-1">
+                <i class="bi bi-clock me-2"></i>{{ displayTime(event.time) }}
+              </li>
+              @if (event.ownerFullName) {
+                <li><i class="bi bi-person me-2"></i>{{ event.ownerFullName }}</li>
+              }
+            </ul>
+          </div>
+          <div class="card-footer bg-white border-0 p-4 pt-0 d-grid gap-2">
+            <a [routerLink]="['/events/detail', event.id]" class="btn btn-ep-outline rounded-pill">
+              Detayı Gör
+            </a>
+            <button
+              type="button"
+              class="btn btn-ep-danger rounded-pill"
+              [disabled]="actionLoadingId() === event.id"
+              (click)="leaveEvent(event.id)"
+            >
+              @if (actionLoadingId() === event.id) {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+              }
+              Kaydı Sil
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}
